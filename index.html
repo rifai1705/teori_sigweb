@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini WebGIS</title>
+    <style>
+        #map {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(lightblue, lightgreen);
+            position: relative;
+            border: 1px solid black;
+        }
+
+        .marker {
+            width: 12px;
+            height: 12px;
+            position: absolute;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        #info {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<h3>Mini WebGIS</h3>
+
+<button id="btnAdd">Add Marker</button>
+<button id="btnClear">Clear All</button>
+<button id="btnToggle">Toggle Layer</button>
+
+<div id="map"></div>
+
+<p id="info">Jumlah marker: 0</p>
+
+<script>
+
+let map = document.getElementById("map");
+let markers = [];
+let tampil = true;
+
+// class marker
+class Marker {
+    constructor(x, y, warna) {
+        this.el = document.createElement("div");
+        this.el.className = "marker";
+
+        this.el.style.left = x + "px";
+        this.el.style.top = y + "px";
+        this.el.style.background = warna;
+
+        this.el.onclick = () => {
+            document.getElementById("info").innerText =
+                "Marker diklik di posisi: " + this.el.style.left + ", " + this.el.style.top;
+        };
+    }
+
+    addTo(peta) {
+        peta.appendChild(this.el);
+    }
+
+    hapus() {
+        this.el.remove();
+    }
+}
+
+// update jumlah marker
+function updateJumlah() {
+    document.getElementById("info").innerText =
+        "Jumlah marker: " + markers.length;
+}
+
+// tambah marker
+document.getElementById("btnAdd").onclick = function() {
+
+    let warna = ["red","blue","green"];
+    let pilih = warna[Math.floor(Math.random()*3)];
+
+    let x = Math.random()*380;
+    let y = Math.random()*380;
+
+    let m = new Marker(x, y, pilih);
+    m.addTo(map);
+
+    markers.push(m);
+
+    updateJumlah();
+}
+
+// hapus semua marker
+document.getElementById("btnClear").onclick = function() {
+
+    for (let i = 0; i < markers.length; i++) {
+        markers[i].hapus();
+    }
+
+    markers = [];
+
+    updateJumlah();
+}
+
+// toggle layer
+document.getElementById("btnToggle").onclick = function() {
+
+    tampil = !tampil;
+
+    for (let i = 0; i < markers.length; i++) {
+        if (tampil) {
+            markers[i].el.style.display = "block";
+        } else {
+            markers[i].el.style.display = "none";
+        }
+    }
+}
+
+</script>
+
+</body>
+</html>
